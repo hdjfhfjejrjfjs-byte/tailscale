@@ -61,3 +61,5 @@ client/web/build/assets
 fbstatus
 gafpush
 .DS_Store
+
+/target
