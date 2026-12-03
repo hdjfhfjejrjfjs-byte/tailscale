@@ -63,3 +63,8 @@ gafpush
 .DS_Store
 
 /target
+
+# Standardized OS & build hygiene
+._*
+/archive/
+*.swp
