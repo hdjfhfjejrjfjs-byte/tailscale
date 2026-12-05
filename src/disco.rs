@@ -123,7 +123,7 @@ impl DiscoMessage {
                     });
                 }
                 let mut addrs = Vec::with_capacity(body.len() / 18);
-                for chunk in body.chunks_exact(18) {
+                for chunk in body.as_chunks::<18>().0 {
                     addrs.push(parse_addr18(chunk));
                 }
                 Ok(DiscoMessage::CallMeMaybe { my_number: addrs })

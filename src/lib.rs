@@ -210,6 +210,18 @@ mod tests {
         assert!(g_str.contains("204 No Content"));
         assert!(g_str.contains("X-Tailscale-Response: response abc-123"));
 
+        // Client node key allowlist (`7604c3d4c`) rejects unlisted keys while allowing listed ones
+        let k_mallory = NodePrivate::random();
+        let mut allowed = std::collections::HashSet::new();
+        allowed.insert(k_alice.public());
+        derp_server.set_verify_client_keys(Some(allowed));
+        assert!(
+            DerpClient::connect_http(&cancel, None, &url, &k_mallory, None, false, &[])
+                .await
+                .is_err()
+        );
+        derp_server.set_verify_client_keys(None);
+
         cancel.cancel();
     }
 
